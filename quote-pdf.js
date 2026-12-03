@@ -80,7 +80,7 @@ window.renderGalaxyQuotePdf = function ({ quote, options, date, valid, servedBy,
       ensure(85);
       text(index ? 'DEVICE ' + (index + 1) : 'DEVICE', left, y, 9, true, 103); y += 10;
       paragraph(item.n, 17, true);
-      paragraph([item.v, item.colour].filter(Boolean).join(' | '), 11, false, 103); y += 7;
+      paragraph([item.v, item.colour, item.careNote].filter(Boolean).join(' | '), 11, false, 103); y += 7;
       tableHeader(); row('Regular price', fmt(item.p));
       result.lines.forEach(d => row(d.name + (d.end ? ' (Ends ' + d.end + ')' : ''), '-' + fmt(d.amount)));
       ecoApplied.forEach(d => row(d.name, '-' + fmt(d.amount)));
