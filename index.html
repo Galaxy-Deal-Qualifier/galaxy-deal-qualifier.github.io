@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Galaxy Deals v20.8
+  Galaxy Deals v20.9
   Created by Isaiah Graham & Harsha Parthiban.
   (c) 2026 Isaiah Graham & Harsha Parthiban. All rights reserved.
   A quoting aid for retail consultants. Not an official Samsung system.
@@ -33,7 +33,7 @@
 <script src="jspdf.umd.min.js" defer></script>
 <script src="quote-pdf-fonts.js?v=12.6" defer></script>
 <script src="quote-pdf.js?v=12.6" defer></script>
-<link rel="stylesheet" href="styles.css?v=b965be5f19" />
+<link rel="stylesheet" href="styles.css?v=eae650b958" />
 <link rel="stylesheet" href="brand-accent.css?v=final-4" />
 <link rel="stylesheet" href="logo-theme.css?v=logo8" />
 <script>
@@ -830,8 +830,6 @@
 
   <div class="bx-stock" id="bx-stock"></div>
 
-  <div class="bx-check" id="bx-check" hidden></div>
-
   <h3 class="bx-sec">Lead with these</h3>
   <p class="bx-sec-sub">Biggest savings first. Tap Quote to start a quote with that device.</p>
   <div class="bx-deals" id="bx-deals"></div>
@@ -860,6 +858,8 @@
 
   <h3 class="bx-sec">Tips for the week</h3>
   <div class="card bx-tips" id="bx-tips"></div>
+
+  <div class="bx-check" id="bx-check" hidden></div>
 </section>
 
 <section id="panel-suggest" class="saleskit" hidden>
@@ -6884,6 +6884,10 @@
   // Numbering: the minor digit runs 1-9 and then rolls over, so .9 is followed by the next whole
   // number -- 2.9 to 3, 3.9 to 4. There is no 2.10.
   const CHANGELOG = [
+    { type: "app", v: "20.9", d: "26 Dec 2026", t: "Boxing Day page: Check before you key moved to the bottom",
+      items: [
+        "<strong>Check before you key is now at the bottom of the Boxing Day page</strong>, folded shut. Tap it to read the notes."
+      ] },
     { type: "app", v: "20.8", d: "26 Dec 2026", t: "Boxing Day page opens first on 26 December only",
       items: [
         "<strong>From 27 December the tool opens on Customer Quote again.</strong> The Boxing Day page stays in the sidebar until the end of Thursday 31 December."
@@ -10613,7 +10617,7 @@
       .map(x => x.replace("Tab S11 Ultra / Tab S10+", "Tab S10+"));
     const box = bxEl("check");
     box.hidden = !w.length;
-    box.innerHTML = '<p class="bx-check-title">Check before you key</p><ul>' + w.map(x => "<li>" + escapeHtml(x) + "</li>").join("") + "</ul>";
+    box.innerHTML = '<details><summary class="bx-check-title">Check before you key (' + w.length + ')</summary><ul>' + w.map(x => "<li>" + escapeHtml(x) + "</li>").join("") + "</ul></details>";
   }
 
   function bxRenderStock(deals) {
