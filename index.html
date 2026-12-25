@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Galaxy Deals v20.3
+  Galaxy Deals v20.4
   Created by Isaiah Graham & Harsha Parthiban.
   (c) 2026 Isaiah Graham & Harsha Parthiban. All rights reserved.
   A quoting aid for retail consultants. Not an official Samsung system.
@@ -33,7 +33,7 @@
 <script src="jspdf.umd.min.js" defer></script>
 <script src="quote-pdf-fonts.js?v=12.6" defer></script>
 <script src="quote-pdf.js?v=12.6" defer></script>
-<link rel="stylesheet" href="styles.css?v=bf9e807f1f" />
+<link rel="stylesheet" href="styles.css?v=e8c4b16f12" />
 <link rel="stylesheet" href="brand-accent.css?v=final-4" />
 <link rel="stylesheet" href="logo-theme.css?v=logo8" />
 <script>
@@ -89,7 +89,7 @@
 
   <div class="side-store-chip none" id="side-store-chip" style="position:relative"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5 5.5 4.5h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 11.5v8h13v-8"/><path d="M10 19.5v-4.5h4v4.5"/></svg></span><span class="ssc-text"><span class="ssc-label">Your Store</span><span class="ssc-name" id="side-store-chip-name">Pick your store</span></span><select id="side-store-chip-select" aria-label="Your store" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;border:0;cursor:pointer"></select></div>
   <nav class="tabs" role="tablist" aria-label="Sections" aria-orientation="vertical"><div class="tabs-group gs-group"><button type="button" class="tab gs-open" id="gs-open" aria-haspopup="dialog"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span>Search</span><kbd class="gs-kbd" aria-hidden="true">/</kbd></button></div><div class="tabs-group"><span class="nav-group-label">Quote</span><button type="button" class="tab" data-panel="quote" role="tab" aria-selected="true"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-2.2-1.4-2.1 1.4-2.2-1.4-2.2 1.4-2.3-1.4z"/><path d="M9.5 8.5h5M9.5 12h5M9.5 15.5h3"/></svg></span><span>Customer Quote</span></button><button type="button" class="tab" data-panel="builder" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span>Deal Builder</span></button><button type="button" class="tab" data-panel="tradein" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3"/><path d="M5 4v4h4M19 20v-4h-4"/></svg></span><span>Trade-In</span></button></div>
-<div class="tabs-group"><span class="nav-group-label">Products & Offers</span><button type="button" class="tab bf-tab" data-panel="blackfriday" role="tab" aria-selected="false" data-badge="Till Mon"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l7.9 7.9a1.4 1.4 0 0 1 0 2l-6.1 6.1a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.4"/></svg></span><span>Black Friday</span></button><button type="button" class="tab" data-panel="compare" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="7" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.5"/></svg></span><span>Compare</span></button><button type="button" class="tab" data-panel="pricecheck" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M7 7l-3 7a3.2 3.2 0 0 0 6 0zM17 7l-3 7a3.2 3.2 0 0 0 6 0zM12 4v16M8.500 20h7"/></svg></span><span>Cost of Ownership</span></button><button type="button" class="tab" data-panel="pricematch" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg></span><span>Price Match</span></button><button type="button" class="tab" data-panel="saleskit" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.3V4.5a1 1 0 0 1 1-1h7.8l8.2 8.2a1.4 1.4 0 0 1 0 2l-6.3 6.3a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.4"/></svg></span><span>Sales Kit</span><span class="tab-dot danger" id="saleskit-dot" hidden></span></button></div>
+<div class="tabs-group"><span class="nav-group-label">Products & Offers</span><button type="button" class="tab bx-tab" data-panel="boxingday" role="tab" aria-selected="false" data-badge="Till Thu"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l7.9 7.9a1.4 1.4 0 0 1 0 2l-6.1 6.1a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.4"/></svg></span><span>Boxing Day</span></button><button type="button" class="tab" data-panel="compare" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="7" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.5"/></svg></span><span>Compare</span></button><button type="button" class="tab" data-panel="pricecheck" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M7 7l-3 7a3.2 3.2 0 0 0 6 0zM17 7l-3 7a3.2 3.2 0 0 0 6 0zM12 4v16M8.500 20h7"/></svg></span><span>Cost of Ownership</span></button><button type="button" class="tab" data-panel="pricematch" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg></span><span>Price Match</span></button><button type="button" class="tab" data-panel="saleskit" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.3V4.5a1 1 0 0 1 1-1h7.8l8.2 8.2a1.4 1.4 0 0 1 0 2l-6.3 6.3a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.4"/></svg></span><span>Sales Kit</span><span class="tab-dot danger" id="saleskit-dot" hidden></span></button></div>
 <div class="tabs-group"><span class="nav-group-label">Store Tools</span><button type="button" class="tab" data-panel="store" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg></span><span>Store &amp; Stock</span></button></div>
 <div class="tabs-group"><span class="nav-group-label">Service</span><button type="button" class="tab" data-panel="service" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.2a4.2 4.2 0 0 0-5.3 5.3L4 16.7V20h3.3l5.2-5.2a4.2 4.2 0 0 0 5.3-5.3l-2.7 2.7-2.4-.6-.6-2.4z"/></svg></span><span>Repair or Upgrade</span></button></div>
 <div class="tabs-group"><span class="nav-group-label">Help & Updates</span><button type="button" class="tab" data-panel="whatsnew" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>What&#8217;s New</span><span class="tab-dot" id="whatsnew-dot-item" hidden></span></button><button type="button" class="tab" data-panel="suggest" role="tab" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-10l-5 4z"/></svg></span><span>Suggestions</span></button></div></nav>
@@ -819,35 +819,39 @@
   <p class="svc-src" id="tip-src"></p>
 </section>
 
-<section id="panel-blackfriday" class="saleskit" hidden>
-  <div class="bf-head">
-    <h2>Black Friday</h2>
-    <span class="bf-when" id="bf-when"></span>
+<section id="panel-boxingday" class="saleskit" hidden>
+  <div class="bx-head">
+    <h2>Boxing Day</h2>
+    <span class="bx-when" id="bx-when"></span>
   </div>
-  <p class="sk-intro">What to lead with this weekend, what to add to every sale and how to sell it. Prices are for a Standard customer, worked out from the same offers as the quote. This page goes away after Monday 30 November.</p>
+  <p class="sk-intro">What to lead with after Christmas, what to add to every sale and how to sell it. Prices are for a Standard customer, worked out from the same offers as the quote. This page goes away after Thursday 31 December.</p>
 
-  <div class="card bf-count" id="bf-count" role="timer" aria-live="off"></div>
+  <div class="card bx-count" id="bx-count" role="timer" aria-live="off"></div>
 
-  <div class="bf-check" id="bf-check" hidden></div>
+  <div class="bx-check" id="bx-check" hidden></div>
 
-  <h3 class="bf-sec">Lead with these</h3>
-  <p class="bf-sec-sub">Biggest savings first. Tap Quote to start a quote with that device.</p>
-  <div class="bf-deals" id="bf-deals"></div>
+  <h3 class="bx-sec">Lead with these</h3>
+  <p class="bx-sec-sub">Biggest savings first. Tap Quote to start a quote with that device.</p>
+  <div class="bx-deals" id="bx-deals"></div>
 
-  <h3 class="bf-sec">Gifts by budget</h3>
-  <p class="bf-sec-sub">For &#8220;I&#8217;m buying for someone&#8221;. Lowest Black Friday price for each device.</p>
-  <div class="bf-bands" id="bf-bands"></div>
+  <h3 class="bx-sec">Student and trade-in extras</h3>
+  <p class="bx-sec-sub">Offers that need a student or staff ID, or a trade-in, so they aren&#8217;t in the prices above.</p>
+  <div class="card bx-acc" id="bx-extra"></div>
 
-  <h3 class="bf-sec">Add these to every sale</h3>
-  <p class="bf-sec-sub">Accessory deals running now. Ring them up in the same sale as the device.</p>
-  <div class="card bf-acc" id="bf-acc"></div>
+  <h3 class="bx-sec">Christmas money, by budget</h3>
+  <p class="bx-sec-sub">For &#8220;I&#8217;ve got this much to spend&#8221;. Lowest price today for each device on offer.</p>
+  <div class="bx-bands" id="bx-bands"></div>
 
-  <h3 class="bf-sec">Bundles that sell</h3>
-  <p class="bf-sec-sub">Devices at their Black Friday price, before accessories and trade-in.</p>
-  <div class="bf-bundles" id="bf-bundles"></div>
+  <h3 class="bx-sec">Add these to every sale</h3>
+  <p class="bx-sec-sub">Accessory deals running now.</p>
+  <div class="card bx-acc" id="bx-acc"></div>
 
-  <h3 class="bf-sec">Tips for the weekend</h3>
-  <div class="card bf-tips" id="bf-tips"></div>
+  <h3 class="bx-sec">Bundles that sell</h3>
+  <p class="bx-sec-sub">Devices at today&#8217;s price, before accessories and trade-in.</p>
+  <div class="bx-bundles" id="bx-bundles"></div>
+
+  <h3 class="bx-sec">Tips for the week</h3>
+  <div class="card bx-tips" id="bx-tips"></div>
 </section>
 
 <section id="panel-suggest" class="saleskit" hidden>
@@ -6872,6 +6876,12 @@
   // Numbering: the minor digit runs 1-9 and then rolls over, so .9 is followed by the next whole
   // number -- 2.9 to 3, 3.9 to 4. There is no 2.10.
   const CHANGELOG = [
+    { type: "app", v: "20.4", d: "26 Dec 2026", t: "Boxing Day page, the start page until Thursday",
+      items: [
+        "<strong>Boxing Day has its own page in the sidebar</strong> until Thursday 31 December, and opens first until then; after that it takes itself off and the tool opens on Customer Quote again. It lists every device on a live retail offer, biggest savings first, with a Quote button on each.",
+        "<strong>Student and trade-in extras:</strong> the 30% Education offers and trade-in bonuses, with their prices. Below that are deals by budget, accessory deals, bundle ideas and tips.",
+        "A countdown shows when the next deals end. Prices come from the same offers as the quote, so nothing about how a quote is priced has changed."
+      ] },
     { type: "app", v: "20.3", d: "24 Dec 2026", t: "New Galaxy Club is off for the S26 series",
       items: [
         "<strong>The S26, S26+ and S26 Ultra can no longer take New Galaxy Club</strong>, effective 24 Dec 2026 until further notice. The S Series plans ($149 and $279) are gone from the quote.",
@@ -10379,63 +10389,56 @@
   }
   // ---- end Trade-In page ----
 
-  // ---- Black Friday page ----
-  // Shown to the end of Monday 30 Nov 2026, then the tab and page take themselves off.
-  const BF_FIRST = "2026-11-27", BF_LAST = "2026-11-30";
-  const bfEl = id => document.getElementById("bf-" + id);
+
+  // ---- Boxing Day page ----
+  // Shown to the end of Thursday 31 Dec 2026, then the tab and page take themselves off.
+  const BX_LAST = "2026-12-31";
+  const bxEl = id => document.getElementById("bx-" + id);
   // Hand-written pitch per model. No prices in here: those come from the offers.
-  const BF_PITCH = {
-    m1: "The biggest dollar saving in the store. Show the 1TB to anyone who films a lot or keeps a phone for years: the extra off makes the jump to 1TB cheap.",
-    m2: "Big screen without the Ultra price.",
+  const BX_PITCH = {
+    m2: "512GB only. With the saving it costs less than the 256GB, so show the 512GB first.",
     m3: "The compact flagship. Good for upgraders who find the Ultra too big.",
-    m4: "For the customer who wants the best of everything.",
-    m5: "A phone that opens into a tablet. Let them hold it.",
-    m6: "Pocketable and giftable. Mint 512GB gets a further saving: pick Mint on the quote to see it.",
-    m7: "Mid-range with the features most people use.",
-    m8: "An easy phone gift. Add a case at 40% and a charger at 50% with the handset.",
-    m9: "Reliable everyday phone at a low price.",
-    m21: "The cheapest phone in the store: first phone, backup phone, or for a parent.",
-    m34: "The S26 look for less. A strong pick for parents buying for a teenager, and its accessories are 40% off in the same sale.",
-    m14: "An easy add-on to any phone sale.",
-    m15: "The easiest add-on to any phone sale, and a gift on its own.",
-    m25: "Rotating bezel and the bigger 46mm case. Pair it with a phone and add a strap at 40%.",
-    m32: "End of life: half price plus an extra Black Friday 10% of the RRP, while stocks last. Check stock before you promise one.",
-    m33: "Half price while stocks last: the cheapest way into a Galaxy Watch.",
-    m28: "A stocking filler for anyone who wants step and sleep tracking.",
-    m18: "Big screen for study and streaming. Tablet accessories are 30% off in the same sale.",
-    m19: "The kids' or Netflix tablet. Add a cover at 30%.",
-    m23: "A study tablet with S Pen in the box."
+    m6: "512GB only. With the saving it costs less than the 256GB. Pocketable, so let them fold it.",
+    m7: "Mid-range with the features most people use. A good step up for someone on an old A Series.",
+    m10: "End of life: half price while stocks last. A huge screen for drawing, films and split-screen work, with the S Pen in the box. Check stock first.",
+    m18: "Big screen for study and streaming, with the S Pen in the box.",
+    m19: "The kids' or Netflix tablet.",
+    m23: "A study tablet with the S Pen in the box. Good for anyone starting school or uni in the new year.",
+    m24: "End of life: half price while stocks last. A premium tablet for about the price of an FE+. Check stock first.",
+    m28: "A low-cost start for anyone with a fitness resolution: steps, workouts and sleep.",
+    m30: "The slim one. A big saving on a 512GB flagship.",
+    m32: "The 2025 model, not the Watch Ultra2. End of life: half price, plus an extra 10% of the RRP to 31 December. Check stock before you promise one.",
+    m33: "Half price while stocks last: the cheapest way into a Galaxy Watch."
   };
-  const BF_BUNDLES = [
-    { t: "Flagship upgrade", m: ["m1"], add: "S26 Ultra case and charger at 50% (no handset needed) + free PopSocket. Ask about a trade-in." },
-    { t: "Phone and watch", m: ["m6", "m25"], add: "Fold and Flip accessories and watch straps 40% off in the same sale + free PopSocket." },
-    { t: "Phone and earbuds", m: ["m34", "m15"], add: "S26 FE accessories and Buds accessories 40% off in the same sale." },
-    { t: "First phone", m: ["m8"], add: "Case 40% off and charger 50% off with the handset (take the 50% power off by hand) + free PopSocket." },
-    { t: "Kids' tablet", m: ["m19"], add: "Tablet cover 30% off in the same sale." },
-    { t: "Watch on a budget", m: ["m33"], add: "Watch strap 40% off in the same sale. While stocks last." }
+  const BX_BUNDLES = [
+    { t: "Flagship upgrade", m: ["m3"], add: "Add a case from the S26 accessory deal, and the free PopSocket. Ask about a trade-in." },
+    { t: "Phone and watch", m: ["m6", "m33"], add: "Watch8 straps are in the aged accessory deal. Free PopSocket. Watch while stocks last." },
+    { t: "New Year fitness", m: ["m7", "m28"], add: "Free PopSocket with the phone." },
+    { t: "Back to study", m: ["m23"], add: "S Pen is in the box. If they have a student or staff ID, check the Education price first." },
+    { t: "Kids' tablet", m: ["m19"], add: "Add a Smart Tag for the school bag: half price." },
+    { t: "Big screen for less", m: ["m24"], add: "S Pen is in the box. While stocks last." }
   ];
 
-  function bfShown() { return TODAY <= BF_LAST; }
-  function bfMoney(n) {
+  function bxShown() { return TODAY <= BX_LAST; }
+  function bxMoney(n) {
     const r = Math.round(n * 100) / 100;
     return r % 1 === 0 ? "$" + r.toLocaleString("en-AU") : fmt(r);
   }
-  function bfDay(iso) {
+  function bxDay(iso) {
     return new Date(iso + "T00:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
   }
-  function bfPrice(m, v, p, mode, colour) {
+  function bxPrice(m, v, p, mode, colour) {
     return pricingFor(m, v, p, mode, { ngc: false, bundleWearable: false, tradeIn: false, optIns: [], item: null, colour: colour || "" });
   }
-  // A Black Friday offer here is any live retail promo. Education and SMB rows are not, nor is a
-  // promo that only starts after the weekend.
-  function bfPromos() {
+  // A deal here is any live retail promo. Education and SMB rows are not.
+  function bxPromos() {
     return PROMOS.filter(p => p.kind === "retail" && dateValid(p));
   }
 
   // Every model with a live retail offer, each variant priced as the quote would price it.
-  function bfDeals() {
+  function bxDeals() {
     const byModel = {};
-    bfPromos().forEach(p => p.targets.forEach(t => {
+    bxPromos().forEach(p => p.targets.forEach(t => {
       const mm = /^(?:model|variant):(m\d+)/.exec(t);
       if (mm && modelIndex[mm[1]]) byModel[mm[1]] = true;
     }));
@@ -10444,19 +10447,19 @@
       const mo = modelIndex[m];
       const rows = [];
       mo.variants.forEach(x => {
-        const res = bfPrice(m, x.v, x.p, "none");
+        const res = bxPrice(m, x.v, x.p, "none");
         rows.push({ v: x.v, rrp: x.p, now: res.subtotal, lines: res.lines });
-        // A colour-only extra (Flip8 Mint 512GB) gets a row of its own.
+        // A colour-only extra gets a row of its own.
         PROMOS.filter(p => p.colours && p.colours.length && p.kind === "retail" && dateValid(p) && targetsMatch(p, m, x.v)).forEach(p => {
           const col = p.colours[0];
-          const r2 = bfPrice(m, x.v, x.p, "none", col);
+          const r2 = bxPrice(m, x.v, x.p, "none", col);
           if (r2.subtotal < res.subtotal) rows.push({ v: x.v + " " + col, base: x.v, colour: col, rrp: x.p, now: r2.subtotal, lines: r2.lines });
         });
       });
       rows.forEach(r => {
         r.save = r.rrp - r.now;
-        const edu = bfPrice(m, r.base || r.v, r.rrp, "edu", r.colour).subtotal;
-        const smb = bfPrice(m, r.base || r.v, r.rrp, "smb", r.colour).subtotal;
+        const edu = bxPrice(m, r.base || r.v, r.rrp, "edu", r.colour).subtotal;
+        const smb = bxPrice(m, r.base || r.v, r.rrp, "smb", r.colour).subtotal;
         r.edu = edu < r.now - 0.005 ? edu : null;
         r.smb = smb < r.now - 0.005 ? smb : null;
       });
@@ -10464,7 +10467,7 @@
       if (!saving.length) return;
       const best = saving.reduce((a, b) => b.save > a.save ? b : a);
       const low = saving.reduce((a, b) => b.now < a.now ? b : a);
-      const used = bfPromos().filter(p => saving.some(r => r.lines.some(l => l.name === p.name)));
+      const used = bxPromos().filter(p => saving.some(r => r.lines.some(l => l.name === p.name)));
       const ends = used.map(p => p.end).filter(Boolean).sort();
       const eol = used.some(p => /end of life/i.test(p.name) && !p.end);  // no end date: while stocks last
       out.push({ m, n: mo.n, rows: saving, best, low,
@@ -10474,173 +10477,207 @@
     return out.sort((a, b) => b.best.save - a.best.save);
   }
 
-  function bfWhen() {
-    const el = bfEl("when");
-    const days = Math.round((new Date(BF_FIRST + "T00:00:00") - new Date(TODAY + "T00:00:00")) / 86400000);
-    if (days >= 1) el.textContent = "Fri 27 to Mon 30 Nov";
-    else if (TODAY === BF_LAST) el.textContent = "Last day: Cyber Monday";
-    else el.textContent = "Black Friday weekend, day " + (1 - days) + " of 4";
+  function bxWhen() {
+    bxEl("when").textContent = TODAY === BX_LAST ? "Last day of this page" : "Till " + bxDay(BX_LAST);
   }
 
-  // Live countdown: to the start of Black Friday, then to the end of Cyber Monday.
-  let bfTimer = null;
-  function bfTick() {
-    const box = bfEl("count");
+  // Education boosts and trade-in bonuses: live offers that a Standard price can't show.
+  function bxExtras() {
+    const short = m => modelIndex[m].n.replace(/^Galaxy /, "");
+    const out = [];
+    CURATED_OFFERS.filter(o => offerActive(o)).forEach(o => {
+      if (o.kind === "boosted-education") o.targets.filter(m => modelIndex[m]).forEach(m => {
+        const col = o.colours && o.colours.length ? o.colours[0] : "";
+        const rows = modelIndex[m].variants.filter(x => !o.variants || o.variants.includes(x.v))
+          .map(x => ({ v: x.v + (col ? " " + col : ""), rrp: x.p, now: bxPrice(m, x.v, x.p, "edu", col).subtotal }));
+        if (rows.length) out.push({ o, amt: o.percent + "% off", n: short(m) + (rows.length === 1 ? " " + rows[0].v : "") + ": Education", tag: short(m) + (rows.length === 1 ? " " + rows[0].v : "") + " Education", rows });
+      });
+      if (o.kind === "tradein-bonus") {
+        const ms = Object.keys(o.values || {}).filter(m => modelIndex[m]);
+        const vals = Array.from(new Set(ms.map(m => o.values[m])));
+        if (ms.length) out.push({ o, amt: "+" + (vals.length > 1 ? "up to " : "") + bxMoney(Math.max.apply(null, vals)), n: ms.map(short).join(", ") + ": trade-in bonus", tag: ms.map(short).join(", ") + " trade-in bonus", rows: [] });
+      }
+    });
+    return out;
+  }
+
+  // Live countdown to the next offer end date on this page.
+  let bxTimer = null, bxNext = null;
+  function bxFindNext(deals, extras) {
+    const ends = [];
+    deals.forEach(d => { if (d.end) ends.push({ end: d.end, n: d.n.replace(/^Galaxy /, "") + (d.eol ? " extra saving" : "") }); });
+    extras.forEach(x => { if (x.o.end) ends.push({ end: x.o.end, n: x.tag }); });
+    if (!ends.length) return null;
+    const first = ends.map(e => e.end).sort()[0];
+    return { end: first, names: ends.filter(e => e.end === first).map(e => e.n) };
+  }
+  function bxTick() {
+    const box = bxEl("count");
     if (!box) return;
-    const now = new Date();
-    const start = new Date(BF_FIRST + "T00:00:00");
-    const end = new Date(BF_LAST + "T00:00:00"); end.setDate(end.getDate() + 1);
-    const before = now < start;
-    const target = before ? start : end;
-    let left = Math.max(0, Math.floor((target - now) / 1000));
-    if (!before && left === 0) {
-      box.innerHTML = '<p class="bf-count-label">The Black Friday weekend is over</p>';
-      clearInterval(bfTimer); bfTimer = null;
+    box.hidden = !bxNext;
+    if (!bxNext) return;
+    const end = new Date(bxNext.end + "T00:00:00"); end.setDate(end.getDate() + 1);
+    let left = Math.max(0, Math.floor((end - new Date()) / 1000));
+    if (left === 0) {
+      box.innerHTML = '<p class="bx-count-label">Some of these deals have just ended. Refresh the page for current prices.</p>';
+      clearInterval(bxTimer); bxTimer = null;
       return;
     }
     const d = Math.floor(left / 86400); left -= d * 86400;
     const h = Math.floor(left / 3600); left -= h * 3600;
     const m = Math.floor(left / 60), sec = left - m * 60;
-    const unit = (n, label) => '<span class="bf-count-unit"><span class="bf-count-num">' + String(n).padStart(2, "0") + '</span><span class="bf-count-name">' + label + '</span></span>';
-    box.setAttribute("aria-label", (before ? "Black Friday starts in " : "Black Friday weekend ends in ") + d + " days " + h + " hours " + m + " minutes");
-    box.innerHTML = '<p class="bf-count-label">' + (before ? "Black Friday starts in" : "Black Friday weekend ends in") + '</p>'
-      + '<div class="bf-count-units">' + unit(d, d === 1 ? "day" : "days") + unit(h, h === 1 ? "hour" : "hours") + unit(m, "min") + unit(sec, "sec") + '</div>'
-      + '<p class="bf-count-sub">' + (before ? "Midnight going into Friday 27 November" : "End of Cyber Monday, 30 November. Most deals keep going after that: check each card&#8217;s end date.") + '</p>';
+    const unit = (n, label) => '<span class="bx-count-unit"><span class="bx-count-num">' + String(n).padStart(2, "0") + '</span><span class="bx-count-name">' + label + '</span></span>';
+    box.setAttribute("aria-label", "Next deals end in " + d + " days " + h + " hours " + m + " minutes");
+    box.innerHTML = '<p class="bx-count-label">Next deals end in</p>'
+      + '<div class="bx-count-units">' + unit(d, d === 1 ? "day" : "days") + unit(h, h === 1 ? "hour" : "hours") + unit(m, "min") + unit(sec, "sec") + '</div>'
+      + '<p class="bx-count-sub">End of ' + bxDay(bxNext.end) + ": " + escapeHtml(bxNext.names.join(", ")) + ". Each card shows its own end date.</p>";
   }
-  function bfStartCount() {
-    bfTick();
-    if (!bfTimer) bfTimer = setInterval(() => {
-      const panel = document.getElementById("panel-blackfriday");
-      if (panel && !panel.hidden) bfTick();
+  function bxStartCount() {
+    bxTick();
+    if (bxNext && !bxTimer) bxTimer = setInterval(() => {
+      const panel = document.getElementById("panel-boxingday");
+      if (panel && !panel.hidden) bxTick();
     }, 1000);
   }
 
-  function bfCheck() {
+  function bxCheck() {
     const w = (typeof SALESKIT_SYNC_STATUS !== "undefined" && SALESKIT_SYNC_STATUS.warnings) || [];
-    const box = bfEl("check");
+    const box = bxEl("check");
     box.hidden = !w.length;
-    box.innerHTML = '<p class="bf-check-title">Check before you key</p><ul>' + w.map(x => "<li>" + escapeHtml(x) + "</li>").join("") + "</ul>";
+    box.innerHTML = '<p class="bx-check-title">Check before you key</p><ul>' + w.map(x => "<li>" + escapeHtml(x) + "</li>").join("") + "</ul>";
   }
 
-  function bfRenderDeals(deals) {
-    bfEl("deals").innerHTML = deals.length ? deals.map(d => {
+  function bxRenderDeals(deals) {
+    bxEl("deals").innerHTML = deals.length ? deals.map(d => {
       const rows = d.rows.slice().sort((a, b) => a.now - b.now);
-      const endTxt = (d.end ? "To " + bfDay(d.end) + (d.lastEnd && d.lastEnd !== d.end ? " (part to " + bfDay(d.lastEnd) + ")" : "") : (d.eol ? "" : "No end date"))
+      const endTxt = (d.end ? "To " + bxDay(d.end) + (d.lastEnd && d.lastEnd !== d.end ? " (part to " + bxDay(d.lastEnd) + ")" : "") : (d.eol ? "" : "No end date"))
         + (d.eol ? (d.end ? ", end of life part while stocks last" : "While stocks last") : "");
       const eduRow = rows.find(r => r.edu !== null);
       const smbRow = rows.find(r => r.smb !== null);
       const pick = d.low.colour ? d.rows.find(r => !r.colour) || d.low : d.low;
-      return '<article class="card bf-deal">'
-        + '<div class="bf-deal-top"><h4>' + escapeHtml(d.n) + '</h4><span class="bf-save">Save up to ' + bfMoney(d.best.save) + '</span></div>'
-        + '<p class="bf-from">From <strong>' + bfMoney(d.low.now) + '</strong> <s>' + bfMoney(d.low.rrp) + '</s></p>'
-        + (BF_PITCH[d.m] ? '<p class="bf-pitch">' + escapeHtml(BF_PITCH[d.m]) + '</p>' : "")
-        + '<ul class="bf-rows">' + rows.map(r => '<li><span>' + escapeHtml(r.v) + '</span><span><s>' + bfMoney(r.rrp) + '</s> ' + bfMoney(r.now) + '</span></li>').join("") + '</ul>'
-        + (eduRow ? '<p class="bf-flag">Education is cheaper: ' + escapeHtml(eduRow.v) + ' ' + bfMoney(eduRow.edu) + ' with a student or staff ID.</p>' : "")
-        + (smbRow ? '<p class="bf-flag">SMB is cheaper: ' + escapeHtml(smbRow.v) + ' ' + bfMoney(smbRow.smb) + ' with an ABN.</p>' : "")
-        + '<div class="bf-deal-foot"><span class="bf-meta">' + escapeHtml(endTxt) + (d.bulletins.length ? " · " + d.bulletins.map(escapeHtml).join(", ") : "") + '</span>'
-        + '<button type="button" class="bf-quote" data-bf-m="' + d.m + '" data-bf-v="' + escapeHtml(pick.base || pick.v) + '" data-bf-c="' + escapeHtml(pick.colour || "") + '">Quote</button></div>'
+      return '<article class="card bx-deal">'
+        + '<div class="bx-deal-top"><h4>' + escapeHtml(d.n) + '</h4><span class="bx-save">Save up to ' + bxMoney(d.best.save) + '</span></div>'
+        + '<p class="bx-from">From <strong>' + bxMoney(d.low.now) + '</strong> <s>' + bxMoney(d.low.rrp) + '</s></p>'
+        + (BX_PITCH[d.m] ? '<p class="bx-pitch">' + escapeHtml(BX_PITCH[d.m]) + '</p>' : "")
+        + '<ul class="bx-rows">' + rows.map(r => '<li><span>' + escapeHtml(r.v) + '</span><span><s>' + bxMoney(r.rrp) + '</s> ' + bxMoney(r.now) + '</span></li>').join("") + '</ul>'
+        + (eduRow ? '<p class="bx-flag">Education is cheaper: ' + escapeHtml(eduRow.v) + ' ' + bxMoney(eduRow.edu) + ' with a student or staff ID.</p>' : "")
+        + (smbRow ? '<p class="bx-flag">SMB is cheaper: ' + escapeHtml(smbRow.v) + ' ' + bxMoney(smbRow.smb) + ' with an ABN.</p>' : "")
+        + '<div class="bx-deal-foot"><span class="bx-meta">' + escapeHtml(endTxt) + (d.bulletins.length ? " · " + d.bulletins.map(escapeHtml).join(", ") : "") + '</span>'
+        + '<button type="button" class="bx-quote" data-bx-m="' + d.m + '" data-bx-v="' + escapeHtml(pick.base || pick.v) + '" data-bx-c="' + escapeHtml(pick.colour || "") + '">Quote</button></div>'
         + '</article>';
-    }).join("") : '<p class="tip-empty">No Black Friday device offers are live right now.</p>';
+    }).join("") : '<p class="tip-empty">No device offers are live right now.</p>';
   }
 
-  function bfRenderBands(deals) {
+  function bxRenderBands(deals) {
     const bands = [
       { t: "Under $300", test: p => p < 300 },
       { t: "$300 to $800", test: p => p >= 300 && p < 800 },
       { t: "$800 and up", test: p => p >= 800 }
     ];
-    bfEl("bands").innerHTML = bands.map(b => {
+    bxEl("bands").innerHTML = bands.map(b => {
       const list = deals.filter(d => b.test(d.low.now)).sort((x, y) => x.low.now - y.low.now);
       if (!list.length) return "";
-      return '<div class="card bf-band"><p class="bf-band-title">' + b.t + '</p><ul>'
-        + list.map(d => '<li><span>' + escapeHtml(d.n.replace(/^Galaxy /, "")) + (d.low.v && d.rows.length > 1 ? ' <em>' + escapeHtml(d.low.v) + '</em>' : "") + '</span><strong>' + bfMoney(d.low.now) + '</strong></li>').join("")
+      return '<div class="card bx-band"><p class="bx-band-title">' + b.t + '</p><ul>'
+        + list.map(d => '<li><span>' + escapeHtml(d.n.replace(/^Galaxy /, "")) + (d.low.v && d.rows.length > 1 ? ' <em>' + escapeHtml(d.low.v) + '</em>' : "") + '</span><strong>' + bxMoney(d.low.now) + '</strong></li>').join("")
         + '</ul></div>';
     }).join("");
   }
 
-  function bfRenderAcc() {
+  function bxRenderAcc() {
     const offers = CURATED_OFFERS.filter(o => ["accessory-sale", "accessory-mbo", "aged-accessory"].includes(o.kind) && offerActive(o));
-    const amount = o => o.flatPrice === 0 ? "Free" : o.flatPrice ? bfMoney(o.flatPrice) : o.percent ? o.percent + "% off" : "";
+    const amount = o => o.flatPrice === 0 ? "Free" : o.flatPrice ? bxMoney(o.flatPrice) : o.percent ? o.percent + "% off" : "";
     const rank = o => o.flatPrice === 0 ? 0 : o.kind === "accessory-sale" ? 1 : o.kind === "accessory-mbo" ? 2 : 3;
     const rows = offers.slice().sort((a, b) => rank(a) - rank(b) || (b.percent || 0) - (a.percent || 0)).map(o =>
-      '<li><span class="bf-acc-amt">' + escapeHtml(amount(o)) + '</span><span class="bf-acc-body"><strong>'
+      '<li><span class="bx-acc-amt">' + escapeHtml(amount(o)) + '</span><span class="bx-acc-body"><strong>'
       + escapeHtml(String(o.name).replace(/\s*\(Black Friday\)\s*$/i, "").replace(/^Black Friday MBO:\s*/i, "")) + '</strong>'
-      + '<span>' + escapeHtml(o.note || "") + '</span>'
-      + '<span class="bf-meta">' + (o.end ? "To " + bfDay(o.end) : "No end date") + (o.bulletin ? " · " + escapeHtml(o.bulletin) : "") + '</span></span></li>');
-    bfEl("acc").innerHTML = rows.length ? '<ul class="bf-acc-list">' + rows.join("") + '</ul>' : '<p class="tip-empty">No accessory deals are live right now.</p>';
+      + '<span>' + escapeHtml(String(o.note || "").replace(/^Black Friday store promo:\s*(.)/i, (_, ch) => ch.toUpperCase())) + '</span>'
+      + '<span class="bx-meta">' + (o.end ? "To " + bxDay(o.end) : "No end date") + (o.bulletin ? " · " + escapeHtml(o.bulletin) : "") + '</span></span></li>');
+    bxEl("acc").innerHTML = rows.length ? '<ul class="bx-acc-list">' + rows.join("") + '</ul>' : '<p class="tip-empty">No accessory deals are live right now.</p>';
   }
 
-  function bfRenderBundles(deals) {
+  function bxRenderExtras(extras) {
+    bxEl("extra").innerHTML = extras.length ? '<ul class="bx-acc-list">' + extras.map(x =>
+      '<li><span class="bx-acc-amt">' + escapeHtml(x.amt) + '</span><span class="bx-acc-body"><strong>' + escapeHtml(x.n) + '</strong>'
+      + (x.rows.length ? '<span class="bx-extra-prices">' + x.rows.map(r => escapeHtml(r.v) + ' <s>' + bxMoney(r.rrp) + '</s> <b>' + bxMoney(r.now) + '</b>').join(' &nbsp;·&nbsp; ') + '</span>' : "")
+      + '<span>' + escapeHtml(x.o.note || "") + '</span>'
+      + '<span class="bx-meta">' + (x.o.end ? "To " + bxDay(x.o.end) : "No end date") + (x.o.bulletin ? " · " + escapeHtml(x.o.bulletin) : "") + '</span></span></li>').join("") + '</ul>'
+      : '<p class="tip-empty">No Education or trade-in extras are live right now.</p>';
+  }
+
+  function bxRenderBundles(deals) {
     const by = {};
     deals.forEach(d => { by[d.m] = d; });
-    const html = BF_BUNDLES.filter(b => b.m.every(m => by[m])).map(b => {
+    const html = BX_BUNDLES.filter(b => b.m.every(m => by[m])).map(b => {
       const items = b.m.map(m => by[m]);
       const total = items.reduce((t, d) => t + d.low.now, 0);
       const was = items.reduce((t, d) => t + d.low.rrp, 0);
-      return '<div class="card bf-bundle"><p class="bf-band-title">' + escapeHtml(b.t) + '</p>'
-        + '<p class="bf-bundle-items">' + items.map(d => escapeHtml(d.n.replace(/^Galaxy /, "") + (d.rows.length > 1 ? " " + d.low.v : ""))).join(" + ") + '</p>'
-        + '<p class="bf-from"><strong>' + bfMoney(total) + '</strong> <s>' + bfMoney(was) + '</s> <span class="bf-save">Save ' + bfMoney(was - total) + '</span></p>'
-        + '<p class="bf-pitch">' + escapeHtml(b.add) + '</p></div>';
+      return '<div class="card bx-bundle"><p class="bx-band-title">' + escapeHtml(b.t) + '</p>'
+        + '<p class="bx-bundle-items">' + items.map(d => escapeHtml(d.n.replace(/^Galaxy /, "") + (d.rows.length > 1 ? " " + d.low.v : ""))).join(" + ") + '</p>'
+        + '<p class="bx-from"><strong>' + bxMoney(total) + '</strong> <s>' + bxMoney(was) + '</s> <span class="bx-save">Save ' + bxMoney(was - total) + '</span></p>'
+        + '<p class="bx-pitch">' + escapeHtml(b.add) + '</p></div>';
     }).join("");
-    bfEl("bundles").innerHTML = html || '<p class="tip-empty">None of the bundle devices have a live offer right now.</p>';
+    bxEl("bundles").innerHTML = html || '<p class="tip-empty">None of the bundle devices have a live offer right now.</p>';
   }
 
-  function bfRenderTips() {
+  function bxRenderTips() {
     const ngc = (typeof NGC_PLANS !== "undefined" ? NGC_PLANS : []).filter(p => p.term === "1 year")
-      .map(p => p.series + " " + bfMoney(p.price) + " a year").join(", ");
+      .map(p => p.series + " " + bxMoney(p.price) + " a year").join(", ");
     const tips = [
-      ["Start with who it&#8217;s for and the budget.", "Type it into Ask on Customer Quote (&#8220;S26 Ultra for my son, under $1,800&#8221;) and anything over budget is hidden."],
-      ["Check Education and SMB first.", "Black Friday device offers don&#8217;t stack with Education or SMB. The cards above say when Education or SMB is cheaper, and the quote always picks the better one."],
-      ["Ask every customer about a trade-in.", "Trade-in credit comes off on top of the Black Friday price. Look it up on the Trade-In page; Asurion&#8217;s values hold to the date shown there."],
-      ["Accessories go in the same sale as the device.", "The 40% and 30% accessory offers only work when the device is in the same transaction. Ring them up together, not afterwards."],
-      ["A free PopSocket on every device sale.", "It comes off by itself once a device is on the quote. Customers remember the freebie."],
+      ["Start with who it&#8217;s for and the budget.", "Type it into Ask on Customer Quote (&#8220;tablet for uni, under $900&#8221;) and anything over budget is hidden."],
+      ["Check Education and SMB first.", "The device offers above don&#8217;t stack with Education or SMB. The cards say when Education or SMB is cheaper. For the 30% Education offers, record the student ID number in Pronto or the claim is rejected."],
+      ["Ask every customer about a trade-in.", "Trade-in credit comes off on top of the prices here. Look it up on the Trade-In page; Asurion&#8217;s values hold to the date shown there."],
+      ["Lead with the 512GB on the S26+ and Flip8.", "The saving is on the 512GB only, which makes it cheaper than the 256GB. Customers asking for the 256GB should hear that."],
+      ["A free PopSocket on every device sale.", "It comes off by itself once a device is on the quote."],
+      ["Smart Tags for anyone travelling.", "They&#8217;re half price and need no device. Easy to add for luggage, keys or a school bag."],
       ["Offer interest free on $599 and over.", "Latitude 12 months interest free turns a big total into a monthly amount. Mention the card fee."],
-      ["Offer New Galaxy Club on S and Z Series phones.", ngc ? "From " + escapeHtml(ngc) + "." : "Plans are on the quote."],
-      ["Be straight about end dates.", "Most of these deals run past Monday. Each card shows its end date: don&#8217;t tell a customer a deal ends Monday unless it does."],
-      ["Check stock before you promise.", "Especially the end-of-life watches, which are while stocks last. Store &amp; Stock shows what your store has."],
+      ["New Galaxy Club is for the Fold8 Ultra, Fold8 and Flip8 only.", (ngc ? "From " + escapeHtml(ngc) + ". " : "") + "The S26 series can&#8217;t take it any more."],
+      ["Be straight about end dates.", "Several of these deals run into January or February. Don&#8217;t tell a customer it&#8217;s today only unless the card says so."],
+      ["Check stock before you promise.", "Especially the end-of-life tablets and watches, which are while stocks last. Store &amp; Stock shows what your store has."],
       ["Customer has a JB or telco price?", "Use Price Match for outright prices and Cost of Ownership to show the 24-month total against a phone on a plan."]
     ];
-    bfEl("tips").innerHTML = '<ol class="bf-tip-list">' + tips.map(t => '<li><strong>' + t[0] + '</strong><span>' + t[1] + '</span></li>').join("") + '</ol>';
+    bxEl("tips").innerHTML = '<ol class="bx-tip-list">' + tips.map(t => '<li><strong>' + t[0] + '</strong><span>' + t[1] + '</span></li>').join("") + '</ol>';
   }
 
-  function bfBuild() {
-    if (!bfShown()) return;
-    const deals = bfDeals();
-    bfWhen();
-    bfStartCount();
-    bfCheck();
-    bfRenderDeals(deals);
-    bfRenderBands(deals);
-    bfRenderAcc();
-    bfRenderBundles(deals);
-    bfRenderTips();
+  function bxBuild() {
+    if (!bxShown()) return;
+    const deals = bxDeals(), extras = bxExtras();
+    bxNext = bxFindNext(deals, extras);
+    bxWhen();
+    bxStartCount();
+    bxCheck();
+    bxRenderDeals(deals);
+    bxRenderExtras(extras);
+    bxRenderBands(deals);
+    bxRenderAcc();
+    bxRenderBundles(deals);
+    bxRenderTips();
   }
 
   (function () {
-    const tab = document.querySelector('.tab[data-panel="blackfriday"]');
-    const panel = document.getElementById("panel-blackfriday");
-    if (!bfShown()) { if (tab) tab.remove(); if (panel) panel.remove(); return; }
+    const tab = document.querySelector('.tab[data-panel="boxingday"]');
+    const panel = document.getElementById("panel-boxingday");
+    if (!bxShown()) { if (tab) tab.remove(); if (panel) panel.remove(); return; }
     if (!panel) return;
     panel.addEventListener("click", e => {
-      const b = e.target.closest(".bf-quote");
+      const b = e.target.closest(".bx-quote");
       if (!b) return;
-      const m = modelIndex[b.dataset.bfM];
+      const m = modelIndex[b.dataset.bxM];
       if (!m) return;
-      const variant = m.variants.find(x => x.v === b.dataset.bfV) || m.variants[0];
+      const variant = m.variants.find(x => x.v === b.dataset.bxV) || m.variants[0];
       // Hand the device to the quote the same way the Service page does, then go there.
       deviceSelect.value = m.m;
       populateVariants();
       variantSelect.value = variant.v;
-      selectedColour = b.dataset.bfC || "";
+      selectedColour = b.dataset.bxC || "";
       renderColourField();
       renderPromoPreview();
       document.querySelector('.tab[data-panel="quote"]').click();
     });
-    // Isaiah, 25 Nov 2026: the page staff land on until Monday. Clicked once the tab handlers
+    // The page staff land on while it is up, as the Black Friday page was. Clicked once the tab handlers
     // further down are wired up; the first-visit tour switches to its own pages as it goes.
     setTimeout(() => { if (tab && document.body.contains(tab)) tab.click(); }, 0);
   })();
-  // ---- end Black Friday page ----
+  // ---- end Boxing Day page ----
 
   // ---- tabs ----
   (function () {
@@ -10655,7 +10692,7 @@
       compare: document.getElementById("panel-compare"),
       builder: document.getElementById("panel-builder"),
       tradein: document.getElementById("panel-tradein"),
-      blackfriday: document.getElementById("panel-blackfriday"),
+      boxingday: document.getElementById("panel-boxingday"),
       whatsnew: document.getElementById("panel-whatsnew"),
       suggest: document.getElementById("panel-suggest"),
       service: document.getElementById("panel-service")
@@ -10671,7 +10708,7 @@
         if (t.dataset.panel === "compare") { cmpBuildPickers(); cmpAutofill(); renderDeviceCompare(); }
         if (t.dataset.panel === "builder") { bldBuild(); bldRenderBreakdown(); }
         if (t.dataset.panel === "tradein") tipBuild();
-        if (t.dataset.panel === "blackfriday") bfBuild();
+        if (t.dataset.panel === "boxingday") bxBuild();
         if (t.dataset.panel === "service") svcBuild();
         window.scrollTo(0, 0);
       });

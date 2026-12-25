@@ -2094,65 +2094,69 @@ body.print-view .deal-stage-heading { display: none; }
   .tip-row > span:last-child { grid-column: 1 / -1; }
 }
 /* ---- end Trade-In page ---- */
-/* ---- Black Friday page ---- */
-.tab.bf-tab::after { content: attr(data-badge); margin-left: auto; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+/* ---- Boxing Day page ---- */
+.tab.bx-tab::after { content: attr(data-badge); margin-left: auto; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
   letter-spacing: .02em; color: var(--accent); background: var(--accent-soft); white-space: nowrap; }
-body.sidebar-collapsed .tab.bf-tab::after { display: none; }
-.bf-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
-.bf-when { font-size: 13px; font-weight: 600; color: var(--accent); }
-.bf-sec { margin: 30px 0 2px; font-size: 17px; font-weight: 600; }
-.bf-sec-sub { margin: 0 0 12px; font-size: 13px; color: var(--ink-dim); }
-.bf-count { margin: 0 0 16px; display: grid; gap: 10px; }
-.bf-count-label { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-dim); }
-.bf-count-units { display: flex; flex-wrap: wrap; gap: 10px; }
-.bf-count-unit { display: grid; justify-items: center; min-width: 78px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
-.bf-count-num { font-family: var(--font-display, inherit); font-size: 34px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink); }
-.bf-count-name { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
-.bf-count-sub { margin: 0; font-size: 12px; color: var(--ink-faint); }
-.bf-check { padding: 12px 16px; border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 10px; background: var(--surface-2); }
-.bf-check[hidden] { display: none; }
-.bf-check-title { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--warn); }
-.bf-check ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-dim); line-height: 1.5; }
-.bf-deals { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-.bf-deal { display: flex; flex-direction: column; gap: 8px; margin: 0; }
-.bf-deal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.bf-deal h4 { margin: 0; font-size: 16px; font-weight: 600; }
-.bf-save { flex: none; font-size: 12px; font-weight: 600; color: var(--good); white-space: nowrap; }
-.bf-from { margin: 0; font-size: 14px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
-.bf-from strong { font-size: 22px; color: var(--ink); }
-.bf-from s, .bf-rows s { color: var(--ink-faint); }
-.bf-pitch { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-dim); }
-.bf-rows { margin: 0; padding: 0; list-style: none; font-size: 13px; font-variant-numeric: tabular-nums; }
-.bf-rows li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); }
-.bf-flag { margin: 0; font-size: 12px; color: var(--warn); }
-.bf-deal-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 4px; }
-.bf-meta { font-size: 12px; color: var(--ink-faint); }
-.bf-quote { flex: none; padding: 6px 14px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+body.sidebar-collapsed .tab.bx-tab::after { display: none; }
+.bx-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.bx-when { font-size: 13px; font-weight: 600; color: var(--accent); }
+.bx-sec { margin: 30px 0 2px; font-size: 17px; font-weight: 600; }
+.bx-sec-sub { margin: 0 0 12px; font-size: 13px; color: var(--ink-dim); }
+.bx-count { margin: 0 0 16px; display: grid; gap: 10px; }
+.bx-count-label { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-dim); }
+.bx-count-units { display: flex; flex-wrap: wrap; gap: 10px; }
+.bx-count-unit { display: grid; justify-items: center; min-width: 78px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.bx-count-num { font-family: var(--font-display, inherit); font-size: 34px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink); }
+.bx-count-name { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+.bx-count-sub { margin: 0; font-size: 12px; color: var(--ink-faint); }
+.bx-check { padding: 12px 16px; border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 10px; background: var(--surface-2); }
+.bx-check[hidden] { display: none; }
+.bx-check-title { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--warn); }
+.bx-check ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-dim); line-height: 1.5; }
+.bx-deals { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.bx-deal { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.bx-deal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.bx-deal h4 { margin: 0; font-size: 16px; font-weight: 600; }
+.bx-save { flex: none; font-size: 12px; font-weight: 600; color: var(--good); white-space: nowrap; }
+.bx-from { margin: 0; font-size: 14px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.bx-from strong { font-size: 22px; color: var(--ink); }
+.bx-from s, .bx-rows s { color: var(--ink-faint); }
+.bx-pitch { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-dim); }
+.bx-rows { margin: 0; padding: 0; list-style: none; font-size: 13px; font-variant-numeric: tabular-nums; }
+.bx-rows li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); }
+.bx-flag { margin: 0; font-size: 12px; color: var(--warn); }
+.bx-deal-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 4px; }
+.bx-meta { font-size: 12px; color: var(--ink-faint); }
+.bx-quote { flex: none; padding: 6px 14px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); color: var(--accent);
   font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-.bf-quote:hover { border-color: var(--accent); }
-.bf-bands, .bf-bundles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-.bf-band, .bf-bundle { margin: 0; }
-.bf-band-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-dim); }
-.bf-band ul { margin: 0; padding: 0; list-style: none; font-size: 14px; font-variant-numeric: tabular-nums; }
-.bf-band li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
-.bf-band em { font-style: normal; font-size: 12px; color: var(--ink-faint); }
-.bf-bundle { display: flex; flex-direction: column; gap: 6px; }
-.bf-bundle-items { margin: 0; font-size: 15px; font-weight: 600; }
-.bf-acc-list { margin: 0; padding: 0; list-style: none; }
-.bf-acc-list li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-.bf-acc-list li:first-child { border-top: 0; padding-top: 0; }
-.bf-acc-amt { font-size: 15px; font-weight: 600; color: var(--good); }
-.bf-acc-body { display: grid; gap: 3px; font-size: 13px; color: var(--ink-dim); line-height: 1.45; }
-.bf-acc-body strong { font-size: 14px; color: var(--ink); }
-.bf-tip-list { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
-.bf-tip-list li { padding-left: 4px; font-size: 14px; line-height: 1.5; }
-.bf-tip-list strong { display: block; }
-.bf-tip-list span { color: var(--ink-dim); font-size: 13px; }
+.bx-quote:hover { border-color: var(--accent); }
+.bx-bands, .bx-bundles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.bx-band, .bx-bundle { margin: 0; }
+.bx-band-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-dim); }
+.bx-band ul { margin: 0; padding: 0; list-style: none; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bx-band li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+.bx-band em { font-style: normal; font-size: 12px; color: var(--ink-faint); }
+.bx-bundle { display: flex; flex-direction: column; gap: 6px; }
+.bx-bundle-items { margin: 0; font-size: 15px; font-weight: 600; }
+.bx-acc-list { margin: 0; padding: 0; list-style: none; }
+.bx-acc-list li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.bx-acc-list li:first-child { border-top: 0; padding-top: 0; }
+.bx-acc-amt { font-size: 15px; font-weight: 600; color: var(--good); }
+.bx-acc-body { display: grid; gap: 3px; font-size: 13px; color: var(--ink-dim); line-height: 1.45; }
+.bx-extra-prices { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bx-extra-prices s { color: var(--ink-faint); }
+.bx-extra-prices b { font-weight: 600; }
+.bx-count[hidden] { display: none; }
+.bx-acc-body strong { font-size: 14px; color: var(--ink); }
+.bx-tip-list { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
+.bx-tip-list li { padding-left: 4px; font-size: 14px; line-height: 1.5; }
+.bx-tip-list strong { display: block; }
+.bx-tip-list span { color: var(--ink-dim); font-size: 13px; }
 @media (max-width: 760px) {
-  .bf-deals, .bf-bands, .bf-bundles { grid-template-columns: minmax(0, 1fr); }
-  .bf-acc-list li { grid-template-columns: 60px minmax(0, 1fr); }
-  .bf-count-units { gap: 8px; }
-  .bf-count-unit { flex: 1 1 0; min-width: 0; padding: 8px 4px; }
-  .bf-count-num { font-size: 26px; }
+  .bx-deals, .bx-bands, .bx-bundles { grid-template-columns: minmax(0, 1fr); }
+  .bx-acc-list li { grid-template-columns: 60px minmax(0, 1fr); }
+  .bx-count-units { gap: 8px; }
+  .bx-count-unit { flex: 1 1 0; min-width: 0; padding: 8px 4px; }
+  .bx-count-num { font-size: 26px; }
 }
-/* ---- end Black Friday page ---- */
+/* ---- end Boxing Day page ---- */
