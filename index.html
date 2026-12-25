@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Galaxy Deals v20.5
+  Galaxy Deals v20.6
   Created by Isaiah Graham & Harsha Parthiban.
   (c) 2026 Isaiah Graham & Harsha Parthiban. All rights reserved.
   A quoting aid for retail consultants. Not an official Samsung system.
@@ -33,7 +33,7 @@
 <script src="jspdf.umd.min.js" defer></script>
 <script src="quote-pdf-fonts.js?v=12.6" defer></script>
 <script src="quote-pdf.js?v=12.6" defer></script>
-<link rel="stylesheet" href="styles.css?v=e8c4b16f12" />
+<link rel="stylesheet" href="styles.css?v=b965be5f19" />
 <link rel="stylesheet" href="brand-accent.css?v=final-4" />
 <link rel="stylesheet" href="logo-theme.css?v=logo8" />
 <script>
@@ -828,11 +828,14 @@
 
   <div class="card bx-count" id="bx-count" role="timer" aria-live="off"></div>
 
+  <div class="bx-stock" id="bx-stock"></div>
+
   <div class="bx-check" id="bx-check" hidden></div>
 
   <h3 class="bx-sec">Lead with these</h3>
   <p class="bx-sec-sub">Biggest savings first. Tap Quote to start a quote with that device.</p>
   <div class="bx-deals" id="bx-deals"></div>
+  <div class="card bx-out" id="bx-out" hidden></div>
 
   <h3 class="bx-sec">Student and trade-in extras</h3>
   <p class="bx-sec-sub">Offers that need a student or staff ID, or a trade-in, so they aren&#8217;t in the prices above.</p>
@@ -6876,6 +6879,12 @@
   // Numbering: the minor digit runs 1-9 and then rolls over, so .9 is followed by the next whole
   // number -- 2.9 to 3, 3.9 to 4. There is no 2.10.
   const CHANGELOG = [
+    { type: "app", v: "20.6", d: "26 Dec 2026", t: "Store stock on the Boxing Day page",
+      items: [
+        "<strong>The Boxing Day page now shows your store's stock.</strong> Pick your store and each storage size shows how many are in stock and in which colours. The From price is the cheapest one you have.",
+        "Devices your store has none of move to a <strong>Not in stock</strong> list, and bundles and budget lists only use what's in stock.",
+        "It uses the same stock as Store & Stock: the shared Google Sheet, a Pronto file or a stock code. With no stock loaded, the page shows every deal as before."
+      ] },
     { type: "app", v: "20.5", d: "26 Dec 2026", t: "Tab S11 Ultra off the Boxing Day page",
       items: [
         "<strong>The Tab S11 Ultra is no longer on the Boxing Day page,</strong> because it has sold out. It can still be quoted, and its 50% end-of-life price hasn't changed."
@@ -10440,6 +10449,31 @@
     return PROMOS.filter(p => p.kind === "retail" && dateValid(p));
   }
 
+  // Stock comes from whatever the chosen store has loaded: the shared Google Sheet, a Pronto file or a
+  // stock code. A Pronto export only lists what is on hand, so a missing line counts as none.
+  function bxStockOn() { return !!currentStore() && stockRows.length > 0; }
+  // The original 2024 Watch Ultra (SM-L705F..AXSA) matches the same catalog entry as the 2025 model
+  // (SM-L705F..1XSA). The Kit's offer names the 2025 model, so older units are left out of the count.
+  // (No dollar anchor in the pattern: zz-dollar-sign.py turns a capital A followed by one into just the dollar.)
+  function bxOldUltra(r) { return r.matchM === "m32" && /^SM-L705F\w{2}AXSA(?!\w)/i.test(String(r.code || "").trim()); }
+  function bxStockRows(m, v) { return stockRows.filter(r => r.matchM === m && r.matchV === v && r.qty > 0); }
+  function bxQty(m, v, colour) {
+    const want = colour ? colourKey(colour) : "";
+    return bxStockRows(m, v).filter(r => !bxOldUltra(r) && (!want || colourParts(r.colour).includes(want))).reduce((t, r) => t + r.qty, 0);
+  }
+  function bxColours(m, v) {
+    const by = {}, tidy = c => c === c.toUpperCase() ? c.toLowerCase().replace(/\b\w/g, x => x.toUpperCase()) : c;
+    let old = 0;
+    bxStockRows(m, v).forEach(r => {
+      if (bxOldUltra(r)) { old += r.qty; return; }
+      if (r.colour) by[tidy(r.colour)] = (by[tidy(r.colour)] || 0) + r.qty;
+    });
+    return Object.keys(by).map(c => c + " " + by[c]).concat(old ? ["plus " + old + " of the older 2024 model, not counted"] : []).join(", ");
+  }
+  function bxQtyChip(n) {
+    return '<span class="bx-qty ' + (n <= 0 ? "zero" : n === 1 ? "low" : "ok") + '">' + (n <= 0 ? "None" : n + " in stock") + '</span>';
+  }
+
   // Every model with a live retail offer, each variant priced as the quote would price it.
   function bxDeals() {
     const byModel = {};
@@ -10470,12 +10504,15 @@
       });
       const saving = rows.filter(r => r.save > 0.005);
       if (!saving.length) return;
-      const best = saving.reduce((a, b) => b.save > a.save ? b : a);
-      const low = saving.reduce((a, b) => b.now < a.now ? b : a);
+      if (bxStockOn()) saving.forEach(r => { r.qty = bxQty(m, r.base || r.v, r.colour); r.cols = r.colour ? "" : bxColours(m, r.v); });
+      // With stock loaded, the headline price is the cheapest one the store can actually hand over.
+      const have = saving.filter(r => r.qty > 0), pool = have.length ? have : saving;
+      const best = pool.reduce((a, b) => b.save > a.save ? b : a);
+      const low = pool.reduce((a, b) => b.now < a.now ? b : a);
       const used = bxPromos().filter(p => saving.some(r => r.lines.some(l => l.name === p.name)));
       const ends = used.map(p => p.end).filter(Boolean).sort();
       const eol = used.some(p => /end of life/i.test(p.name) && !p.end);  // no end date: while stocks last
-      out.push({ m, n: mo.n, rows: saving, best, low,
+      out.push({ m, n: mo.n, rows: saving, best, low, out: bxStockOn() && !have.length,
         bulletins: Array.from(new Set(used.map(p => p.bulletin).filter(Boolean))),
         end: ends.length ? ends[0] : null, lastEnd: ends.length ? ends[ends.length - 1] : null, eol });
     });
@@ -10494,13 +10531,14 @@
       if (o.kind === "boosted-education") o.targets.filter(m => modelIndex[m]).forEach(m => {
         const col = o.colours && o.colours.length ? o.colours[0] : "";
         const rows = modelIndex[m].variants.filter(x => !o.variants || o.variants.includes(x.v))
-          .map(x => ({ v: x.v + (col ? " " + col : ""), rrp: x.p, now: bxPrice(m, x.v, x.p, "edu", col).subtotal }));
+          .map(x => ({ v: x.v + (col ? " " + col : ""), rrp: x.p, now: bxPrice(m, x.v, x.p, "edu", col).subtotal, qty: bxQty(m, x.v, col) }));
         if (rows.length) out.push({ o, amt: o.percent + "% off", n: short(m) + (rows.length === 1 ? " " + rows[0].v : "") + ": Education", tag: short(m) + (rows.length === 1 ? " " + rows[0].v : "") + " Education", rows });
       });
       if (o.kind === "tradein-bonus") {
         const ms = Object.keys(o.values || {}).filter(m => modelIndex[m]);
         const vals = Array.from(new Set(ms.map(m => o.values[m])));
-        if (ms.length) out.push({ o, amt: "+" + (vals.length > 1 ? "up to " : "") + bxMoney(Math.max.apply(null, vals)), n: ms.map(short).join(", ") + ": trade-in bonus", tag: ms.map(short).join(", ") + " trade-in bonus", rows: [] });
+        if (ms.length) out.push({ o, amt: "+" + (vals.length > 1 ? "up to " : "") + bxMoney(Math.max.apply(null, vals)), n: ms.map(short).join(", ") + ": trade-in bonus", tag: ms.map(short).join(", ") + " trade-in bonus", rows: [],
+          qty: ms.reduce((t, m) => t + modelIndex[m].variants.reduce((q, x) => q + bxQty(m, x.v), 0), 0) });
       }
     });
     return out;
@@ -10553,25 +10591,49 @@
     box.innerHTML = '<p class="bx-check-title">Check before you key</p><ul>' + w.map(x => "<li>" + escapeHtml(x) + "</li>").join("") + "</ul>";
   }
 
+  function bxRenderStock(deals) {
+    const el = bxEl("stock"), store = currentStore();
+    if (!store) {
+      el.innerHTML = '<p>Pick your store under the Galaxy Deals logo to see what&#8217;s in stock.</p>';
+    } else if (!stockRows.length) {
+      el.innerHTML = '<p>No stock loaded for ' + escapeHtml(store) + ' yet.</p><button type="button" class="bx-quote" data-bx-store>Load stock</button>';
+    } else {
+      const n = deals.filter(d => !d.out).length;
+      const at = stockMeta && stockMeta.savedAt ? new Date(stockMeta.savedAt) : null;
+      const sheet = stockMeta && stockMeta.source === "sheet" && at && !isNaN(at);
+      el.innerHTML = '<p><strong>Stock at ' + escapeHtml(store) + ':</strong> ' + n + " of " + deals.length + " deal devices in stock.</p>"
+        + (sheet ? '<div class="stock-freshness">Read from the stock sheet ' + escapeHtml(at.toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })) + ". Counts are only as current as the last export put in the sheet.</div>" : stockFreshnessHtml());
+    }
+  }
+
+  function bxRenderOut(deals) {
+    const el = bxEl("out"), gone = deals.filter(d => d.out);
+    el.hidden = !gone.length;
+    el.innerHTML = gone.length ? '<p class="bx-band-title">Not in stock at ' + escapeHtml(currentStore()) + '</p><p class="bx-pitch">'
+      + gone.map(d => escapeHtml(d.n.replace(/^Galaxy /, "")) + " (from " + bxMoney(d.low.now) + ")").join(", ") + '</p>' : "";
+  }
+
   function bxRenderDeals(deals) {
+    const stock = bxStockOn();
     bxEl("deals").innerHTML = deals.length ? deals.map(d => {
       const rows = d.rows.slice().sort((a, b) => a.now - b.now);
       const endTxt = (d.end ? "To " + bxDay(d.end) + (d.lastEnd && d.lastEnd !== d.end ? " (part to " + bxDay(d.lastEnd) + ")" : "") : (d.eol ? "" : "No end date"))
         + (d.eol ? (d.end ? ", end of life part while stocks last" : "While stocks last") : "");
-      const eduRow = rows.find(r => r.edu !== null);
-      const smbRow = rows.find(r => r.smb !== null);
+      const eduRow = rows.find(r => r.edu !== null && (!stock || r.qty > 0));
+      const smbRow = rows.find(r => r.smb !== null && (!stock || r.qty > 0));
       const pick = d.low.colour ? d.rows.find(r => !r.colour) || d.low : d.low;
       return '<article class="card bx-deal">'
         + '<div class="bx-deal-top"><h4>' + escapeHtml(d.n) + '</h4><span class="bx-save">Save up to ' + bxMoney(d.best.save) + '</span></div>'
         + '<p class="bx-from">From <strong>' + bxMoney(d.low.now) + '</strong> <s>' + bxMoney(d.low.rrp) + '</s></p>'
         + (BX_PITCH[d.m] ? '<p class="bx-pitch">' + escapeHtml(BX_PITCH[d.m]) + '</p>' : "")
-        + '<ul class="bx-rows">' + rows.map(r => '<li><span>' + escapeHtml(r.v) + '</span><span><s>' + bxMoney(r.rrp) + '</s> ' + bxMoney(r.now) + '</span></li>').join("") + '</ul>'
+        + '<ul class="bx-rows">' + rows.map(r => '<li' + (stock ? ' class="has-qty' + (r.qty > 0 ? "" : " none") + '"' : "") + '><span>' + escapeHtml(r.v) + '</span><span><s>' + bxMoney(r.rrp) + '</s> ' + bxMoney(r.now) + '</span>'
+          + (stock ? bxQtyChip(r.qty) + (r.cols ? '<em class="bx-cols">' + escapeHtml(r.cols) + '</em>' : "") : "") + '</li>').join("") + '</ul>'
         + (eduRow ? '<p class="bx-flag">Education is cheaper: ' + escapeHtml(eduRow.v) + ' ' + bxMoney(eduRow.edu) + ' with a student or staff ID.</p>' : "")
         + (smbRow ? '<p class="bx-flag">SMB is cheaper: ' + escapeHtml(smbRow.v) + ' ' + bxMoney(smbRow.smb) + ' with an ABN.</p>' : "")
         + '<div class="bx-deal-foot"><span class="bx-meta">' + escapeHtml(endTxt) + (d.bulletins.length ? " · " + d.bulletins.map(escapeHtml).join(", ") : "") + '</span>'
         + '<button type="button" class="bx-quote" data-bx-m="' + d.m + '" data-bx-v="' + escapeHtml(pick.base || pick.v) + '" data-bx-c="' + escapeHtml(pick.colour || "") + '">Quote</button></div>'
         + '</article>';
-    }).join("") : '<p class="tip-empty">No device offers are live right now.</p>';
+    }).join("") : '<p class="tip-empty">' + (bxStockOn() ? 'None of the deal devices are in stock at ' + escapeHtml(currentStore()) + '.' : 'No device offers are live right now.') + '</p>';
   }
 
   function bxRenderBands(deals) {
@@ -10604,7 +10666,8 @@
   function bxRenderExtras(extras) {
     bxEl("extra").innerHTML = extras.length ? '<ul class="bx-acc-list">' + extras.map(x =>
       '<li><span class="bx-acc-amt">' + escapeHtml(x.amt) + '</span><span class="bx-acc-body"><strong>' + escapeHtml(x.n) + '</strong>'
-      + (x.rows.length ? '<span class="bx-extra-prices">' + x.rows.map(r => escapeHtml(r.v) + ' <s>' + bxMoney(r.rrp) + '</s> <b>' + bxMoney(r.now) + '</b>').join(' &nbsp;·&nbsp; ') + '</span>' : "")
+      + (x.rows.length ? '<span class="bx-extra-prices">' + x.rows.map(r => '<span>' + escapeHtml(r.v) + ' <s>' + bxMoney(r.rrp) + '</s> <b>' + bxMoney(r.now) + '</b>' + (bxStockOn() ? " &nbsp;" + bxQtyChip(r.qty) : "") + '</span>').join("") + '</span>' : "")
+      + (!x.rows.length && bxStockOn() ? '<span>' + bxQtyChip(x.qty) + '</span>' : "")
       + '<span>' + escapeHtml(x.o.note || "") + '</span>'
       + '<span class="bx-meta">' + (x.o.end ? "To " + bxDay(x.o.end) : "No end date") + (x.o.bulletin ? " · " + escapeHtml(x.o.bulletin) : "") + '</span></span></li>').join("") + '</ul>'
       : '<p class="tip-empty">No Education or trade-in extras are live right now.</p>';
@@ -10622,7 +10685,7 @@
         + '<p class="bx-from"><strong>' + bxMoney(total) + '</strong> <s>' + bxMoney(was) + '</s> <span class="bx-save">Save ' + bxMoney(was - total) + '</span></p>'
         + '<p class="bx-pitch">' + escapeHtml(b.add) + '</p></div>';
     }).join("");
-    bxEl("bundles").innerHTML = html || '<p class="tip-empty">None of the bundle devices have a live offer right now.</p>';
+    bxEl("bundles").innerHTML = html || '<p class="tip-empty">None of these bundles can be made up right now.</p>';
   }
 
   function bxRenderTips() {
@@ -10647,15 +10710,18 @@
   function bxBuild() {
     if (!bxShown()) return;
     const deals = bxDeals(), extras = bxExtras();
-    bxNext = bxFindNext(deals, extras);
+    const lead = deals.filter(d => !d.out);
+    bxNext = bxFindNext(lead, extras);
     bxWhen();
     bxStartCount();
     bxCheck();
-    bxRenderDeals(deals);
+    bxRenderStock(deals);
+    bxRenderDeals(lead);
+    bxRenderOut(deals);
     bxRenderExtras(extras);
-    bxRenderBands(deals);
+    bxRenderBands(lead);
     bxRenderAcc();
-    bxRenderBundles(deals);
+    bxRenderBundles(lead);
     bxRenderTips();
   }
 
@@ -10664,7 +10730,11 @@
     const panel = document.getElementById("panel-boxingday");
     if (!bxShown()) { if (tab) tab.remove(); if (panel) panel.remove(); return; }
     if (!panel) return;
+    // Every stock change (sheet, file, code, clear, change of store) ends in renderStockMeta().
+    const bxStockMeta = renderStockMeta;
+    renderStockMeta = function () { bxStockMeta(); if (!panel.hidden) bxBuild(); };
     panel.addEventListener("click", e => {
+      if (e.target.closest("[data-bx-store]")) { document.querySelector('.tab[data-panel="store"]').click(); return; }
       const b = e.target.closest(".bx-quote");
       if (!b) return;
       const m = modelIndex[b.dataset.bxM];
