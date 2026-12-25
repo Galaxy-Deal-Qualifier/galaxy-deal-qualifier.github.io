@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Galaxy Deals v20.6
+  Galaxy Deals v20.7
   Created by Isaiah Graham & Harsha Parthiban.
   (c) 2026 Isaiah Graham & Harsha Parthiban. All rights reserved.
   A quoting aid for retail consultants. Not an official Samsung system.
@@ -835,6 +835,11 @@
   <h3 class="bx-sec">Lead with these</h3>
   <p class="bx-sec-sub">Biggest savings first. Tap Quote to start a quote with that device.</p>
   <div class="bx-deals" id="bx-deals"></div>
+  <div id="bx-flag-sec">
+  <h3 class="bx-sec">Flagships</h3>
+  <p class="bx-sec-sub">The top models with no special right now. Use Education, SMB, a trade-in or interest free to bring the price down.</p>
+  <div class="bx-deals" id="bx-flagships"></div>
+  </div>
   <div class="card bx-out" id="bx-out" hidden></div>
 
   <h3 class="bx-sec">Student and trade-in extras</h3>
@@ -6879,6 +6884,11 @@
   // Numbering: the minor digit runs 1-9 and then rolls over, so .9 is followed by the next whole
   // number -- 2.9 to 3, 3.9 to 4. There is no 2.10.
   const CHANGELOG = [
+    { type: "app", v: "20.7", d: "26 Dec 2026", t: "Flagships on the Boxing Day page",
+      items: [
+        "<strong>Flagships have their own section on the Boxing Day page:</strong> S26 Ultra, Fold8 Ultra, Fold8, Tab S12 Ultra, Tab S12+ and Watch Ultra2, with your store's stock by size and colour.",
+        "They have no retail special right now, so each card shows the Education and SMB price instead. If one goes on special, it moves up to the deals by itself."
+      ] },
     { type: "app", v: "20.6", d: "26 Dec 2026", t: "Store stock on the Boxing Day page",
       items: [
         "<strong>The Boxing Day page now shows your store's stock.</strong> Pick your store and each storage size shows how many are in stock and in which colours. The From price is the cheapest one you have.",
@@ -10424,6 +10434,15 @@
     m32: "The 2025 model, not the Watch Ultra2. End of life: half price, plus an extra 10% of the RRP to 31 December. Check stock before you promise one.",
     m33: "Half price while stocks last: the cheapest way into a Galaxy Watch."
   };
+  // Isaiah, 26 Dec 2026: show the flagships too. One that gets a live retail offer moves up to the deals by itself.
+  const BX_FLAGSHIPS = {
+    m1: "The best camera in the range, with the S Pen built in.",
+    m4: "For the customer who wants the best of everything. Can take New Galaxy Club.",
+    m5: "A phone that opens into a tablet. Let them hold it. Can take New Galaxy Club.",
+    m35: "The biggest and best Galaxy tablet.",
+    m36: "Most of what the S12 Ultra does, in an easier size to carry.",
+    m13: "The current top watch. The Watch Ultra on special above is the 2025 model."
+  };
   const BX_BUNDLES = [
     { t: "Flagship upgrade", m: ["m3"], add: "Add a case from the S26 accessory deal, and the free PopSocket. Ask about a trade-in." },
     { t: "Phone and watch", m: ["m6", "m33"], add: "Watch8 straps are in the aged accessory deal. Free PopSocket. Watch while stocks last." },
@@ -10606,6 +10625,33 @@
     }
   }
 
+  function bxFlagships(deals) {
+    return Object.keys(BX_FLAGSHIPS).filter(m => modelIndex[m] && !deals.some(d => d.m === m)).map(m => {
+      const rows = modelIndex[m].variants.map(x => {
+        const now = bxPrice(m, x.v, x.p, "none").subtotal, less = k => { const q = bxPrice(m, x.v, x.p, k).subtotal; return q < now - 0.005 ? q : null; };
+        return { v: x.v, rrp: x.p, now, edu: less("edu"), smb: less("smb"), qty: bxQty(m, x.v), cols: bxColours(m, x.v) };
+      }).sort((a, b) => a.now - b.now);
+      const have = rows.filter(r => r.qty > 0);
+      return { m, n: modelIndex[m].n, rows, low: (have.length ? have : rows)[0], out: bxStockOn() && !have.length };
+    });
+  }
+
+  function bxRenderFlagships(list) {
+    const stock = bxStockOn();
+    bxEl("flag-sec").hidden = !list.length;
+    bxEl("flagships").innerHTML = list.map(d => {
+      const off = p => Math.round((1 - p / d.low.now) * 100) + "% off";
+      const less = [d.low.edu !== null ? "Education " + bxMoney(d.low.edu) + " (" + off(d.low.edu) + ")" : "", d.low.smb !== null ? "SMB " + bxMoney(d.low.smb) + " (" + off(d.low.smb) + ")" : ""].filter(Boolean);
+      return '<article class="card bx-deal"><div class="bx-deal-top"><h4>' + escapeHtml(d.n) + '</h4></div>'
+        + '<p class="bx-from">From <strong>' + bxMoney(d.low.now) + '</strong></p>'
+        + '<p class="bx-pitch">' + escapeHtml(BX_FLAGSHIPS[d.m]) + '</p>'
+        + '<ul class="bx-rows">' + d.rows.map(r => '<li' + (stock ? ' class="has-qty' + (r.qty > 0 ? "" : " none") + '"' : "") + '><span>' + escapeHtml(r.v) + '</span><span>' + bxMoney(r.now) + '</span>'
+          + (stock ? bxQtyChip(r.qty) + (r.cols ? '<em class="bx-cols">' + escapeHtml(r.cols) + '</em>' : "") : "") + '</li>').join("") + '</ul>'
+        + (less.length ? '<p class="bx-flag">' + escapeHtml(d.low.v) + ": " + less.join(", ") + '</p>' : "")
+        + '<div class="bx-deal-foot"><span class="bx-meta">No special</span><button type="button" class="bx-quote" data-bx-m="' + d.m + '" data-bx-v="' + escapeHtml(d.low.v) + '" data-bx-c="">Quote</button></div></article>';
+    }).join("");
+  }
+
   function bxRenderOut(deals) {
     const el = bxEl("out"), gone = deals.filter(d => d.out);
     el.hidden = !gone.length;
@@ -10717,7 +10763,9 @@
     bxCheck();
     bxRenderStock(deals);
     bxRenderDeals(lead);
-    bxRenderOut(deals);
+    const flags = bxFlagships(deals);
+    bxRenderFlagships(flags.filter(d => !d.out));
+    bxRenderOut(deals.concat(flags));
     bxRenderExtras(extras);
     bxRenderBands(lead);
     bxRenderAcc();
