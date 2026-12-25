@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Galaxy Deals v20.4
+  Galaxy Deals v20.5
   Created by Isaiah Graham & Harsha Parthiban.
   (c) 2026 Isaiah Graham & Harsha Parthiban. All rights reserved.
   A quoting aid for retail consultants. Not an official Samsung system.
@@ -6876,6 +6876,10 @@
   // Numbering: the minor digit runs 1-9 and then rolls over, so .9 is followed by the next whole
   // number -- 2.9 to 3, 3.9 to 4. There is no 2.10.
   const CHANGELOG = [
+    { type: "app", v: "20.5", d: "26 Dec 2026", t: "Tab S11 Ultra off the Boxing Day page",
+      items: [
+        "<strong>The Tab S11 Ultra is no longer on the Boxing Day page,</strong> because it has sold out. It can still be quoted, and its 50% end-of-life price hasn't changed."
+      ] },
     { type: "app", v: "20.4", d: "26 Dec 2026", t: "Boxing Day page, the start page until Thursday",
       items: [
         "<strong>Boxing Day has its own page in the sidebar</strong> until Thursday 31 December, and opens first until then; after that it takes itself off and the tool opens on Customer Quote again. It lists every device on a live retail offer, biggest savings first, with a Quote button on each.",
@@ -10393,6 +10397,8 @@
   // ---- Boxing Day page ----
   // Shown to the end of Thursday 31 Dec 2026, then the tab and page take themselves off.
   const BX_LAST = "2026-12-31";
+  // Left off this page only: sold out (Isaiah, 26 Dec 2026: Tab S11 Ultra). Quotes still price them.
+  const BX_SOLD_OUT = ["m10"];
   const bxEl = id => document.getElementById("bx-" + id);
   // Hand-written pitch per model. No prices in here: those come from the offers.
   const BX_PITCH = {
@@ -10400,7 +10406,6 @@
     m3: "The compact flagship. Good for upgraders who find the Ultra too big.",
     m6: "512GB only. With the saving it costs less than the 256GB. Pocketable, so let them fold it.",
     m7: "Mid-range with the features most people use. A good step up for someone on an old A Series.",
-    m10: "End of life: half price while stocks last. A huge screen for drawing, films and split-screen work, with the S Pen in the box. Check stock first.",
     m18: "Big screen for study and streaming, with the S Pen in the box.",
     m19: "The kids' or Netflix tablet.",
     m23: "A study tablet with the S Pen in the box. Good for anyone starting school or uni in the new year.",
@@ -10440,7 +10445,7 @@
     const byModel = {};
     bxPromos().forEach(p => p.targets.forEach(t => {
       const mm = /^(?:model|variant):(m\d+)/.exec(t);
-      if (mm && modelIndex[mm[1]]) byModel[mm[1]] = true;
+      if (mm && modelIndex[mm[1]] && !BX_SOLD_OUT.includes(mm[1])) byModel[mm[1]] = true;
     }));
     const out = [];
     Object.keys(byModel).forEach(m => {
@@ -10541,7 +10546,8 @@
   }
 
   function bxCheck() {
-    const w = (typeof SALESKIT_SYNC_STATUS !== "undefined" && SALESKIT_SYNC_STATUS.warnings) || [];
+    const w = ((typeof SALESKIT_SYNC_STATUS !== "undefined" && SALESKIT_SYNC_STATUS.warnings) || [])
+      .map(x => x.replace("Tab S11 Ultra / Tab S10+", "Tab S10+"));
     const box = bxEl("check");
     box.hidden = !w.length;
     box.innerHTML = '<p class="bx-check-title">Check before you key</p><ul>' + w.map(x => "<li>" + escapeHtml(x) + "</li>").join("") + "</ul>";
