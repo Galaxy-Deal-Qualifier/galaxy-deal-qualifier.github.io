@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Galaxy Deals v20.7
+  Galaxy Deals v20.8
   Created by Isaiah Graham & Harsha Parthiban.
   (c) 2026 Isaiah Graham & Harsha Parthiban. All rights reserved.
   A quoting aid for retail consultants. Not an official Samsung system.
@@ -6884,6 +6884,10 @@
   // Numbering: the minor digit runs 1-9 and then rolls over, so .9 is followed by the next whole
   // number -- 2.9 to 3, 3.9 to 4. There is no 2.10.
   const CHANGELOG = [
+    { type: "app", v: "20.8", d: "26 Dec 2026", t: "Boxing Day page opens first on 26 December only",
+      items: [
+        "<strong>From 27 December the tool opens on Customer Quote again.</strong> The Boxing Day page stays in the sidebar until the end of Thursday 31 December."
+      ] },
     { type: "app", v: "20.7", d: "26 Dec 2026", t: "Flagships on the Boxing Day page",
       items: [
         "<strong>Flagships have their own section on the Boxing Day page:</strong> S26 Ultra, Fold8 Ultra, Fold8, Tab S12 Ultra, Tab S12+ and Watch Ultra2, with your store's stock by size and colour.",
@@ -10416,6 +10420,8 @@
   // ---- Boxing Day page ----
   // Shown to the end of Thursday 31 Dec 2026, then the tab and page take themselves off.
   const BX_LAST = "2026-12-31";
+  // The tool opens on this page on Boxing Day only (Isaiah, 26 Dec 2026); after that it is just a tab.
+  const BX_START_DAY = "2026-12-26";
   // Left off this page only: sold out (Isaiah, 26 Dec 2026: Tab S11 Ultra). Quotes still price them.
   const BX_SOLD_OUT = ["m10"];
   const bxEl = id => document.getElementById("bx-" + id);
@@ -10797,9 +10803,9 @@
       renderPromoPreview();
       document.querySelector('.tab[data-panel="quote"]').click();
     });
-    // The page staff land on while it is up, as the Black Friday page was. Clicked once the tab handlers
+    // The page staff land on on BX_START_DAY. Clicked once the tab handlers
     // further down are wired up; the first-visit tour switches to its own pages as it goes.
-    setTimeout(() => { if (tab && document.body.contains(tab)) tab.click(); }, 0);
+    if (TODAY === BX_START_DAY) setTimeout(() => { if (tab && document.body.contains(tab)) tab.click(); }, 0);
   })();
   // ---- end Boxing Day page ----
 
