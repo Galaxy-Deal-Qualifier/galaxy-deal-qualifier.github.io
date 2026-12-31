@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Galaxy Deals v20.9
+  Galaxy Deals v21
   Created by Isaiah Graham & Harsha Parthiban.
   (c) 2026 Isaiah Graham & Harsha Parthiban. All rights reserved.
   A quoting aid for retail consultants. Not an official Samsung system.
@@ -910,12 +910,6 @@
 <section id="panel-saleskit" class="saleskit" hidden>
 <div class="notices">
   <div id="expiry-banner" class="expiry-banner" hidden></div>
-  <div id="sync-warning" class="sync-warning" hidden>
-    <div class="sync-warning-inner">
-      <strong><span class="banner-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4M12 17h.01"/></svg></span>Sales Kit updates need review</strong>
-      <div id="sync-warning-body"></div>
-    </div>
-  </div>
 </div>
   <div id="started-banner" class="started-banner" hidden></div>
   <div id="finished-banner" class="finished-banner" hidden></div>
@@ -1019,16 +1013,6 @@
   const NOW = new Date();
   const TODAY = NOW.getFullYear() + "-" + String(NOW.getMonth() + 1).padStart(2, "0") + "-" + String(NOW.getDate()).padStart(2, "0");
   const TODAY_LONG = NOW.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
-  const SYNC_ANOMALIES = [...(SALESKIT_SYNC_STATUS.warnings || [])];
-  if (!SALESKIT_SYNC_STATUS.checkedAt || NOW - new Date(SALESKIT_SYNC_STATUS.checkedAt) > 24 * 60 * 60 * 1000) {
-    SYNC_ANOMALIES.push("The Sales Kit has not been checked within the last 24 hours. Confirm current offers in the Sales Kit before quoting.");
-  }
-  if (SYNC_ANOMALIES.length) {
-    const banner = document.getElementById("sync-warning");
-    const body = document.getElementById("sync-warning-body");
-    body.innerHTML = SYNC_ANOMALIES.map(a => `<div>${a.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</div>`).join("");
-    banner.hidden = false;
-  }
   const fmt = n => "$" + (Math.round(n * 100) / 100).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   // ---- theme toggle ----
@@ -5434,7 +5418,7 @@
   // Keep offer and ticket alerts in Sales Kit; the tab dot signals when one needs attention.
   (function () {
     const dot = document.getElementById("saleskit-dot");
-    const ids = ["started-banner", "finished-banner", "expiry-banner", "sync-warning"];
+    const ids = ["started-banner", "finished-banner", "expiry-banner"];
     function refreshDot() {
       dot.hidden = !ids.some(id => {
         const el = document.getElementById(id);
@@ -6884,6 +6868,10 @@
   // Numbering: the minor digit runs 1-9 and then rolls over, so .9 is followed by the next whole
   // number -- 2.9 to 3, 3.9 to 4. There is no 2.10.
   const CHANGELOG = [
+    { type: "app", v: "21", d: "31 Dec 2026", t: "Sales Kit warning box removed",
+      items: [
+        "<strong>The \"Sales Kit updates need review\" box is gone from the Sales Kit page.</strong> Offers ending soon and finished-deal ticket reminders still show there."
+      ] },
     { type: "app", v: "20.9", d: "26 Dec 2026", t: "Boxing Day page: Check before you key moved to the bottom",
       items: [
         "<strong>Check before you key is now at the bottom of the Boxing Day page</strong>, folded shut. Tap it to read the notes."
